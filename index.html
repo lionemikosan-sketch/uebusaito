@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEMBERS ONLY - 鍼灸スタディHub</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* 選択時の色をカスタマイズ */
+    ::selection {
+      background-color: #cc0000;
+      color: white;
+    }
+    /* スクロールバー非表示（必要に応じて） */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-[#050505] text-white font-sans overflow-hidden">
+
+  <div class="flex h-screen w-full relative">
+    
+    <!-- =========================================
+        左側サイドバー (PC版)
+    ========================================= -->
+    <aside class="hidden md:flex flex-col w-[100px] bg-white text-black border-r border-zinc-200 z-50 shrink-0 shadow-[4px_0_24px_rgba(0,0,0,0.5)]">
+      <div class="flex flex-col items-center justify-center h-28 border-b border-zinc-200 transition-colors pt-4 bg-zinc-100">
+        <i data-lucide="file-text" class="mb-2 text-black w-7 h-7 stroke-1"></i>
+        <span class="text-[10px] font-bold tracking-widest">資料一覧</span>
+      </div>
+    </aside>
+
+    <!-- =========================================
+        メインコンテンツエリア (右側全体)
+    ========================================= -->
+    <div class="flex-1 flex flex-col h-full overflow-hidden relative">
+      
+      <!-- ヘッダー -->
+      <header class="bg-black shrink-0 relative z-40 shadow-md">
+        <!-- 上部の極細メニュー -->
+        <div class="hidden md:flex justify-end items-center px-6 py-2 border-b border-zinc-900 text-[10px] tracking-wider space-x-6 text-zinc-400">
+          <span class="text-[#cc0000] font-bold border border-[#cc0000] px-2 py-0.5 rounded-sm">MEMBERS ONLY</span>
+          <span class="hover:text-white cursor-pointer transition-colors">管理者へ連絡</span>
+          <button class="bg-zinc-800 text-white px-6 py-1.5 font-bold hover:bg-zinc-700 transition-colors ml-4">
+            ログアウト
+          </button>
+        </div>
+
+        <!-- メインナビゲーション -->
+        <div class="flex items-center justify-between px-4 md:px-8 h-16 border-b border-zinc-800">
+          <!-- ロゴエリア -->
+          <div class="flex items-center space-x-3">
+            <button class="md:hidden text-white" onclick="toggleMenu()">
+              <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+            </button>
+            <div class="flex items-center space-x-2 cursor-pointer">
+              <i data-lucide="book-open" class="text-white w-5 h-5 md:w-6 md:h-6 stroke-[1.5]"></i>
+              <span class="text-base md:text-xl font-light tracking-[0.25em] text-white">
+                S H I N K Y U
+              </span>
+            </div>
+          </div>
+
+          <!-- カテゴリタブ（中央）PCのみ -->
+          <div class="hidden md:flex justify-center flex-1 space-x-16 px-8" id="category-tabs-pc">
+            <!-- JSで動的に生成 -->
+          </div>
+
+          <!-- 検索アイコン（右端） -->
+          <div class="flex justify-end w-16"></div>
+        </div>
+
+        <!-- サブナビゲーション -->
+        <div class="hidden md:flex justify-center space-x-10 h-11 items-center text-[11px] tracking-widest text-zinc-400 bg-[#0a0a0a] border-b border-zinc-900">
+          <span class="hover:text-white cursor-pointer transition-colors">基礎科目アーカイブ</span>
+          <span class="text-zinc-800">|</span>
+          <span class="hover:text-white cursor-pointer transition-colors">応用科目アーカイブ</span>
+          <span class="text-zinc-800">|</span>
+          <span class="hover:text-white cursor-pointer transition-colors">過去問・国試対策</span>
+        </div>
+      </header>
+
+      <!-- モバイル用ドロップダウンメニュー -->
+      <div id="mobile-menu" class="hidden absolute top-16 left-0 w-full bg-black/95 backdrop-blur-md z-50 flex-col border-b border-zinc-800 md:hidden">
+        <button onclick="toggleMenu();" class="py-4 border-b border-zinc-900 text-sm tracking-widest text-zinc-200 text-center w-full">資料を探す</button>
+        <button class="py-4 text-zinc-500 font-bold text-sm tracking-widest text-center w-full">ログアウト</button>
+      </div>
+
+      <!-- メインコンテンツ -->
+      <main class="flex-1 overflow-y-auto relative bg-[#050505]">
+        
+        <!-- =========================================
+            資料検索 (Docs)
+        ========================================= -->
+        <div id="tab-docs" class="block transition-opacity duration-500">
+          <!-- ヒーロー画像セクション -->
+          <div class="relative h-[35vh] md:h-[45vh] w-full bg-zinc-900 overflow-hidden mb-12 border-b border-zinc-800">
+            <img 
+              src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&q=80&w=2000" 
+              alt="Hero Background" 
+              class="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-luminosity hover:mix-blend-normal transition-all duration-1000"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/60 to-transparent"></div>
+            
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4 mt-8">
+              <span class="text-[10px] tracking-[0.5em] text-[#cc0000] font-bold mb-4 border border-[#cc0000] px-4 py-1 bg-black/50 backdrop-blur-sm rounded-sm shadow-[0_0_15px_rgba(204,0,0,0.3)]">
+                MEMBERS ONLY PORTAL
+              </span>
+              <h2 class="text-xl md:text-3xl font-serif tracking-[0.3em] mb-6 text-white drop-shadow-2xl font-light leading-relaxed">
+                限られた学生のための、<br class="md:hidden" />特別な学習空間
+              </h2>
+              <div class="w-16 h-[1px] bg-white/50 mb-6"></div>
+              <span class="text-xs md:text-sm tracking-[0.3em] font-light text-zinc-400">
+                PRIVATE RESOURCE ARCHIVE
+              </span>
+            </div>
+          </div>
+
+          <div class="max-w-4xl mx-auto px-4 pb-12">
+            <h2 class="text-2xl font-light tracking-widest mb-2">DOCUMENTS</h2>
+            <p class="text-xs text-zinc-500 tracking-widest mb-8">学習資料・問題集アーカイブ</p>
+
+            <!-- 検索バーとアップロードボタン -->
+            <div class="flex items-center space-x-4 mb-10">
+              <div class="relative flex-1">
+                <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 w-5 h-5"></i>
+                <input 
+                  type="text" 
+                  id="search-input"
+                  onkeyup="handleSearch(this.value)"
+                  placeholder="キーワードで検索 (例: 解剖, 経穴...)" 
+                  class="w-full bg-[#0a0a0a] border border-zinc-800 text-white pl-12 pr-4 py-4 focus:outline-none focus:border-zinc-500 transition-colors text-sm tracking-wider placeholder:text-zinc-600 rounded-sm"
+                />
+              </div>
+              <button onclick="openUploadModal()" class="bg-[#cc0000] text-white px-6 py-4 text-xs tracking-widest font-bold hover:bg-red-700 transition-colors rounded-sm shadow-[0_0_15px_rgba(204,0,0,0.3)] flex-shrink-0 flex items-center">
+                <i data-lucide="upload" class="w-4 h-4 mr-2"></i>
+                <span class="hidden sm:inline">資料追加</span>
+                <span class="sm:hidden">追加</span>
+              </button>
+            </div>
+
+            <!-- 資料リスト -->
+            <div id="documents-list" class="space-y-4">
+              <!-- JSで動的に生成 -->
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- アップロード用モーダル -->
+  <div id="upload-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center px-4">
+    <div class="bg-[#0a0a0a] border border-zinc-800 p-8 rounded-sm w-full max-w-md shadow-2xl">
+      <h3 class="text-xl font-light tracking-widest mb-6">資料をアップロード</h3>
+      
+      <div id="upload-error" class="hidden mb-4 text-[#cc0000] text-xs font-bold tracking-wider">
+        ※タイトルとPDFファイルを入力してください。
+      </div>
+
+      <div class="space-y-5">
+        <div>
+          <label class="block text-xs text-zinc-500 tracking-widest mb-2">タイトル</label>
+          <input type="text" id="doc-title" placeholder="例: 後期解剖学まとめ" class="w-full bg-[#050505] border border-zinc-800 text-white px-4 py-3 text-sm focus:border-[#cc0000] transition-colors outline-none rounded-sm">
+        </div>
+        
+        <div>
+          <label class="block text-xs text-zinc-500 tracking-widest mb-2">カテゴリ</label>
+          <select id="doc-category" class="w-full bg-[#050505] border border-zinc-800 text-white px-4 py-3 text-sm focus:border-[#cc0000] transition-colors outline-none rounded-sm appearance-none">
+            <option value="基礎科目">基礎科目</option>
+            <option value="応用科目">応用科目</option>
+          </select>
+        </div>
+        
+        <div>
+          <label class="block text-xs text-zinc-500 tracking-widest mb-2">PDFファイル</label>
+          <input type="file" id="doc-file" accept="application/pdf" class="w-full text-sm text-zinc-400 file:mr-4 file:py-3 file:px-4 file:border-0 file:text-xs file:tracking-widest file:font-bold file:bg-zinc-800 file:text-white hover:file:bg-zinc-700 cursor-pointer outline-none">
+        </div>
+      </div>
+      
+      <div class="flex justify-end space-x-4 mt-8">
+        <button onclick="closeUploadModal()" class="text-xs tracking-widest text-zinc-500 hover:text-white transition-colors">キャンセル</button>
+        <button onclick="saveDocument()" class="bg-[#cc0000] text-white px-6 py-2.5 text-xs tracking-widest font-bold hover:bg-red-700 transition-colors rounded-sm flex items-center">
+          アップロード
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript ロジック -->
+  <script>
+    // --- 状態管理 ---
+    let state = {
+      activeCategory: 'すべて',
+      searchQuery: '',
+      isMenuOpen: false,
+      completedDocs: []
+    };
+
+    // --- データ ---
+    const categories = ['すべて', '基礎科目', '応用科目'];
+    
+    // ダミーデータを削除し、空の配列からスタート
+    let documents = [];
+
+    // --- DOM要素 ---
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    const uploadModal = document.getElementById('upload-modal');
+
+    // --- アクション ---
+    function setCategory(cat) {
+      state.activeCategory = cat;
+      renderCategories();
+      renderDocuments();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val;
+      renderDocuments();
+    }
+
+    function toggleMenu() {
+      state.isMenuOpen = !state.isMenuOpen;
+      if (state.isMenuOpen) {
+        mobileMenu.classList.remove('hidden');
+        mobileMenu.classList.add('flex');
+        menuIcon.setAttribute('data-lucide', 'x');
+      } else {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('flex');
+        menuIcon.setAttribute('data-lucide', 'menu');
+      }
+      lucide.createIcons();
+    }
+
+    function toggleComplete(id) {
+      if (state.completedDocs.includes(id)) {
+        state.completedDocs = state.completedDocs.filter(docId => docId !== id);
+      } else {
+        state.completedDocs.push(id);
+      }
+      renderDocuments();
+    }
+
+    // --- アップロード関連 ---
+    function openUploadModal() {
+      uploadModal.classList.remove('hidden');
+      document.getElementById('upload-error').classList.add('hidden');
+    }
+
+    function closeUploadModal() {
+      uploadModal.classList.add('hidden');
+      document.getElementById('doc-title').value = '';
+      document.getElementById('doc-file').value = '';
+      document.getElementById('upload-error').classList.add('hidden');
+    }
+
+    function saveDocument() {
+      const title = document.getElementById('doc-title').value;
+      const category = document.getElementById('doc-category').value;
+      const fileInput = document.getElementById('doc-file');
+      
+      if (!title || !fileInput.files[0]) {
+        document.getElementById('upload-error').classList.remove('hidden');
+        return;
+      }
+
+      const file = fileInput.files[0];
+      const reader = new FileReader();
+      
+      // PDFファイルをData URLとして読み込む
+      reader.onload = function(e) {
+        const today = new Date().toISOString().split('T')[0];
+
+        const newDoc = {
+          id: Date.now(),
+          title: title,
+          category: category,
+          group: category,
+          type: 'PDF',
+          date: today,
+          url: e.target.result // 読み込んだPDFのデータURL
+        };
+
+        // 一番上に追加
+        documents.unshift(newDoc);
+        
+        // 再描画してモーダルを閉じる
+        renderDocuments();
+        closeUploadModal();
+      };
+      
+      reader.readAsDataURL(file);
+    }
+
+    // --- レンダリング ---
+    function renderCategories() {
+      const container = document.getElementById('category-tabs-pc');
+      container.innerHTML = categories.map(cat => {
+        const isActive = state.activeCategory === cat;
+        return `
+          <button 
+            onclick="setCategory('${cat}')"
+            class="h-16 px-2 text-sm tracking-widest transition-all relative ${isActive ? 'text-white font-bold' : 'text-zinc-400 hover:text-white'}"
+          >
+            ${cat}
+            ${isActive ? '<div class="absolute bottom-0 left-0 w-full h-[2px] bg-white"></div>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderDocuments() {
+      const container = document.getElementById('documents-list');
+      
+      // フィルタリング
+      const filtered = documents.filter(doc => {
+        const matchCategory = state.activeCategory === 'すべて' || doc.group === state.activeCategory;
+        const matchSearch = doc.title.toLowerCase().includes(state.searchQuery.toLowerCase()) || doc.category.includes(state.searchQuery);
+        return matchCategory && matchSearch;
+      });
+
+      if(filtered.length === 0) {
+        container.innerHTML = `
+          <div class="flex flex-col items-center justify-center py-16 text-zinc-600 border border-zinc-800 border-dashed rounded-sm bg-[#0a0a0a]">
+            <i data-lucide="inbox" class="w-12 h-12 mb-4 opacity-50"></i>
+            <p class="text-sm tracking-widest font-bold">現在、資料はありません。</p>
+            <p class="text-xs tracking-widest mt-2 opacity-70">右上の「資料追加」ボタンからPDFをアップロードしてください。</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = filtered.map(doc => {
+        const isCompleted = state.completedDocs.includes(doc.id);
+        const targetAttr = 'download';
+        
+        return `
+          <div class="flex flex-col md:flex-row md:items-center justify-between p-6 border transition-all duration-300 rounded-sm ${isCompleted ? 'border-zinc-900 bg-[#050505] opacity-60' : 'border-zinc-800 bg-[#0a0a0a] hover:border-zinc-600 hover:bg-[#111]'}">
+            <div class="flex items-start md:items-center space-x-4 mb-4 md:mb-0">
+              <button 
+                onclick="toggleComplete(${doc.id})"
+                class="mt-1 md:mt-0 transition-colors ${isCompleted ? 'text-[#cc0000]' : 'text-zinc-700 hover:text-zinc-400'}"
+              >
+                <i data-lucide="check-circle" class="w-6 h-6 ${isCompleted ? 'stroke-2' : 'stroke-[1.5]'}"></i>
+              </button>
+              <div>
+                <div class="flex items-center space-x-3 mb-1">
+                  <span class="text-[10px] tracking-widest border border-zinc-700 px-2 py-0.5 text-zinc-400">
+                    ${doc.category}
+                  </span>
+                  <span class="text-[10px] tracking-wider text-zinc-600">${doc.date}</span>
+                </div>
+                <h3 class="text-base tracking-wide ${isCompleted ? 'text-zinc-500 line-through' : 'text-zinc-100'}">
+                  ${doc.title}
+                </h3>
+              </div>
+            </div>
+            
+            <a href="${doc.url}" ${targetAttr} class="flex items-center justify-center space-x-2 px-6 py-2.5 border text-xs tracking-widest transition-colors rounded-sm cursor-pointer ${isCompleted ? 'border-zinc-800 text-zinc-600' : 'border-white text-black bg-white hover:bg-zinc-200'}">
+              <i data-lucide="download" class="w-3.5 h-3.5 stroke-2"></i>
+              <span>DOWNLOAD</span>
+            </a>
+          </div>
+        `;
+      }).join('');
+      
+      lucide.createIcons();
+    }
+
+    // --- 初期化 ---
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCategories();
+      renderDocuments();
+      lucide.createIcons();
+    });
+
+  </script>
+</body>
+</html>
